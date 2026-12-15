@@ -48,7 +48,14 @@ order = ["^(css|js|img|fonts)/"]
   cacheControl = "max-age=0, no-cache"
   gzip = true
 
-# Pages, feeds and the search index: always revalidate so a deploy shows up straight away.
+# RSS feeds (index.xml): same caching as pages, but no gzip. S3 sends Content-Encoding: gzip even to
+# clients that did not ask for it, and some feed readers cannot decode it.
+[[matchers]]
+  pattern = "(^|/)index\\.xml$"
+  cacheControl = "max-age=0, no-cache"
+  gzip = false
+
+# Pages, the other text files and the search index: always revalidate so a deploy shows up straight away.
 [[matchers]]
   pattern = "^.+\\.(html|xml|json|webmanifest|txt)$"
   cacheControl = "max-age=0, no-cache"
